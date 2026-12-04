@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+build/
+dist/
+.gradle/
+*.log
+.openai/
+preview/
+package.json
+package-lock.json
+!frontend/package.json
+!frontend/package-lock.json

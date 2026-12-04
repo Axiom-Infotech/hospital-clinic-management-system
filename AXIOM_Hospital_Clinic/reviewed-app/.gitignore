@@ -1,0 +1,8 @@
+node_modules/
+dist/
+client-build/
+.wrangler/
+.env
+.dev.vars
+*.sqlite
+*.log

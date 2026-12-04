@@ -1,0 +1,3 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync,readdirSync} from 'node:fs';
+export class D1{constructor(file=':memory:',migrate=true){this.db=new DatabaseSync(file);if(migrate)for(const f of readdirSync('drizzle').filter(x=>x.endsWith('.sql')))this.db.exec(readFileSync('drizzle/'+f,'utf8'))}prepare(sql){const db=this.db;return {bind(...values){return {async first(){return db.prepare(sql).get(...values)||null},async run(){const r=db.prepare(sql).run(...values);return {meta:{changes:Number(r.changes)}}},async all(){return {results:db.prepare(sql).all(...values)}}}},async first(){return db.prepare(sql).get()||null}}}}

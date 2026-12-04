@@ -1,0 +1,47 @@
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+  forward-headers-strategy: framework
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/clinic_management_db}
+    username: ${DB_USER:clinic}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 3000
+      mail.smtp.timeout: 3000
+management:
+  health:
+    mail:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+clinic:
+  jwt-secret: ${JWT_SECRET}
+  origin: ${APP_ORIGIN:http://localhost:5173}
+  secure-cookie: ${SECURE_COOKIE:false}
+  demo-seed: ${DEMO_SEED:false}
+  demo-password: ${DEMO_PASSWORD:}
+  email-enabled: ${EMAIL_ENABLED:false}
+  email-from: ${EMAIL_FROM:connect@axiom-infotech.com}
+  timezone: Asia/Kolkata
+  cutoff-minutes: ${CUTOFF_MINUTES:30}
